@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Data</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="shortcut icon" href="#" type="image/x-icon">
+</head>
+
+<body>
+    <h1>Available Recordss</h1>
+    <div id="recordInfo"></div>
+
+    <form action="index.html" method="get">
+        <label for="id">Record id:</label>
+        <input type="number" id="id" name="id" min="1" required>
+        <button type="submit">Get record</button>
+    </form>
+
+    <script>
+        // Function to fetch stock data and update the DOM
+    async function loadRecords() {
+            try {
+                
+                // get the data from the api
+                // look for ?id= in this page's address (null if there isn't one)
+                const id = new URLSearchParams(window.location.search).get('id');
+
+                // axios adds ?id=12 only when id has a value
+                const response = await axios.get('https://localhost/19-Creating%20an%20API/inclass/api/records.php', {
+                    params: { id: id }
+                });
+
+                const records = response.data; //get the returned json
+                console.log(records);
+
+                // Clear the container
+                const container = document.getElementById('recordInfo');
+                container.innerHTML = '';
+
+                // Create the <ul>
+                const ul = document.createElement('ul');
+
+                // Build <li> items
+                records.forEach(record => {
+                    const li = document.createElement('li');
+                    li.textContent = `${record.id} - ${record.title}: ${record.price}`;
+                    ul.appendChild(li);
+                });
+
+                // Add list to DOM
+                container.appendChild(ul);
+
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        loadRecords();
+    </script>
+</body>
+
+</html>

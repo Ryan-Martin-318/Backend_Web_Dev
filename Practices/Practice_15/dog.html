@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Dog (axios)</title>
+    <!-- axios: a library that makes HTTP requests from JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <h1>Random Dog</h1>
+    <p>Refresh the page for a new dog.</p>
+    <img id="dogImage" alt="A random dog" width="400">
+
+    <script>
+        // DEMO FILE: this page asks the dog.ceo API for a random dog picture.
+        // The API is just a URL that answers with JSON instead of a web page:
+        //     https://dog.ceo/api/breeds/image/random
+        async function loadDog() {
+            try {
+                // 1. Send a GET request to the API.
+                //    await = wait here for the answer, but the page keeps working meanwhile.
+                const response = await axios.get('https://dog.ceo/api/breeds/image/random');
+
+                // 2. axios already turned the JSON text into a JavaScript object: response.data
+                //    (open the console to look at it: it has "message" and "status")
+                console.log(response.data);
+
+                // 3. response.data.message is the image URL; put it into the <img> tag.
+                document.getElementById('dogImage').src = response.data.message;
+
+            } catch (error) {
+                // runs if the request fails (no internet, server error...)
+                console.error(error);
+            }
+        }
+
+        // run it as soon as the page loads
+        loadDog();
+    </script>
+</body>
+</html>
