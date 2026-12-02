@@ -9,6 +9,6 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <?php getNavbar('Home') ?>
 </body>
 </html>
