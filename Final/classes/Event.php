@@ -13,4 +13,8 @@
             $this->location = $location;
             $this->description = $description;
         }
+        function printDate() {
+            $stringDate = $this->date->format('Y-m-d H:i:s');
+            return $stringDate;
+        }
     }

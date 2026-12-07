@@ -3,11 +3,16 @@
         echo htmlspecialchars($string);
     }
     function checkLogin(): bool {
-        if (!isset($_SESSION['user_id'])) {
+        if (isset($_SESSION['user_id'])) {
             return true;
         } else {
             return false;
         }
+    }
+    function getTime(): DateTime {
+        $timeZone = new DateTimeZone("America/Chicago");
+        // 'Y-m-d h:i:s'
+        return new DateTime("now", $timeZone);
     }
     function getEvent(PDO $db, int $id) {
 

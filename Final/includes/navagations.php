@@ -1,5 +1,5 @@
 <html>
-    <?php function getNavbar($heading) { ?>
+    <?php function getNavbar(string $heading) { ?>
         <nav>
             <h1><?php printSafe($heading) ?></h1>
             <a href="index.php">Home</a>

@@ -9,6 +9,10 @@
     <title>Document</title>
 </head>
 <body>
-    <?php getNavbar('Home') ?>
+    <?php
+    getNavbar('Home');
+    $testEvent = new Event('test_title', getTime(), 'test_location', 'test_description');
+    echo($testEvent->id);
+    ?>
 </body>
 </html>
