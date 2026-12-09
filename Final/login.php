@@ -9,6 +9,6 @@
     <title>Login</title>
 </head>
 <body>
-    <?php getNavbar('Login') ?>
+    <?php getNavbar('Login')?>
 </body>
 </html>

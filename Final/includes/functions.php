@@ -1,5 +1,6 @@
 <?php
-    function printSafe(string$string) {
+//Misc Funcitons ==============================================================
+    function printSafe(string $string) {
         echo htmlspecialchars($string);
     }
     function checkLogin(): bool {
@@ -11,11 +12,26 @@
     }
     function getTime(): DateTime {
         $timeZone = new DateTimeZone("America/Chicago");
-        // 'Y-m-d h:i:s'
         return new DateTime("now", $timeZone);
     }
-    function getEvent(PDO $db, int $id) {
 
+//Event Functions =============================================================
+    function getEvent(PDO $db, int $id) {
+        $sql = 'SELECT id, title, event_date, location, description
+                FROM events
+                WHERE id = :id';
+        $statement = $db->prepare($sql);
+        $statement->execute([
+            ':id' => $id
+        ]);
+    }
+    function getAllEvents(PDO $db) {
+        $sql = 'SELECT id, title, event_date, location, description
+                FROM events
+                ORDER BY event_date ASC';
+        $statement = $db->prepare($sql);
+        $statement->execute();
+        return $statement->fetchAll();
     }
     function addEvent(PDO $db, Event $event) {
 
@@ -37,6 +53,14 @@
         $sql = 'DELETE FROM events WHERE id = :id';
         $statement = $db->prepare($sql);
         $statement->execute([':id' => $id]);
+    }
+
+//Registration Funcitons ======================================================
+    function getRegistrations(PDO $db, int $id){
+
+    }
+    function getAllRegistrations(PDO $db){
+
     }
     function addRegistration(PDO $db, int $eventID, string $name, string $email) {
         $currentDate = date('Y-m-d H:i:s');
