@@ -10,14 +10,22 @@
             return false;
         }
     }
-    function getTime(): DateTime {
+    function getTime(bool $formatted) {
         $timeZone = new DateTimeZone("America/Chicago");
-        return new DateTime("now", $timeZone);
+        $currentDate = new DateTime("now", $timeZone);
+        if ($formatted){
+            return formatTime($currentDate);
+        } else {
+            return $currentDate;
+        }
+    }
+    function formatTime(DateTime $time) {
+        return date_format($time, 'Y-m-d H:i:s');
     }
 
 //Event Functions =============================================================
     function getEvent(PDO $db, int $id) {
-        $sql = 'SELECT id, title, event_date, location, description
+        $sql = 'SELECT title, event_date, location, description
                 FROM events
                 WHERE id = :id';
         $statement = $db->prepare($sql);
@@ -33,20 +41,28 @@
         $statement->execute();
         return $statement->fetchAll();
     }
-    function addEvent(PDO $db, Event $event) {
-
+    function addEvent(PDO $db, string $title, DateTime $event_date, string $location, string $description) {
+        $sql = 'INSERT INTO events (id, title, event_date, location, description) 
+                VALUES (:eventID, :name, :email, :date)';
+        $statement = $db->prepare($sql);
+        $statement->execute([
+            ':title' => $title,
+            ':event_date' => $event_date,
+            ':location' => $location,
+            ':description' => $description
+        ]);
     }
-    function updateEvent(PDO $db, Event $event) {
+    function updateEvent(PDO $db, int $id, string $title, DateTime $event_date, string $location, string $description) {
         $sql = 'UPDATE events
                 SET title = :title, event_date = :date, location = :location, description = :description
                 WHERE id = :id';
         $statement = $db->prepare($sql);
         $statement->execute([
-            ':id'=> $event->id,
-            ':title'=> $event->title,
-            ':date'=> $event->date,
-            'location'=> $event->location,
-            ':description'=> $event->description
+            ':id'=> $id,
+            ':title'=> $title,
+            ':event_date'=> $event_date,
+            'location'=> $location,
+            ':description'=> $description
         ]);
     }
     function deleteEvent(PDO $db, int $id) {
@@ -57,13 +73,21 @@
 
 //Registration Funcitons ======================================================
     function getRegistrations(PDO $db, int $id){
-
+        $sql = 'SELECT id, event_id, name, email, registered_at 
+                FROM registrations
+                WHERE id = :id';
+        $statement = $db->prepare($sql);
+        $statement->execute([':id' => $id]);
     }
     function getAllRegistrations(PDO $db){
-
+        $sql = 'SELECT id, event_id, name, email, registered_at 
+                FROM registrations
+                ORDER BY registered_at ASC';
+        $statement = $db->prepare($sql);
+        $statement->execute();
+        return $statement->fetchAll();
     }
-    function addRegistration(PDO $db, int $eventID, string $name, string $email) {
-        $currentDate = date('Y-m-d H:i:s');
+    function addRegistration(PDO $db, int $eventID, string $name, string $email, string $date) {
         $sql = 'INSERT INTO registrations (event_id, name, email, registered_at) 
                 VALUES (:eventID, :name, :email, :date)';
         $statement = $db->prepare($sql);
@@ -71,6 +95,6 @@
             ':eventID'=> $eventID,
             ':name'=> $name,
             ':email'=> $email,
-            ':date'=> $currentDate
+            ':date'=> $date
         ]);
     }
