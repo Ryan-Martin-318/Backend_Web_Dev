@@ -24,7 +24,11 @@
     }
 
 //Event Functions =============================================================
-    function getEvent(PDO $db, int $id) {
+    function getEventName(PDO $db, int $id): string {
+        $event = getEvent($db, $id);
+        return $event ? $event['title'] : '';
+    }
+    function getEvent(PDO $db, int $id): array {
         $sql = 'SELECT title, event_date, location, description
                 FROM events
                 WHERE id = :id';
@@ -32,8 +36,9 @@
         $statement->execute([
             ':id' => $id
         ]);
+        return $statement->fetch();
     }
-    function getAllEvents(PDO $db) {
+    function getAllEvents(PDO $db): array {
         $sql = 'SELECT id, title, event_date, location, description
                 FROM events
                 ORDER BY event_date ASC';
@@ -72,14 +77,15 @@
     }
 
 //Registration Funcitons ======================================================
-    function getRegistrations(PDO $db, int $id){
+    function getRegistrations(PDO $db, int $id): array {
         $sql = 'SELECT id, event_id, name, email, registered_at 
                 FROM registrations
                 WHERE id = :id';
         $statement = $db->prepare($sql);
         $statement->execute([':id' => $id]);
+        return $statement->fetch();
     }
-    function getAllRegistrations(PDO $db){
+    function getAllRegistrations(PDO $db): array {
         $sql = 'SELECT id, event_id, name, email, registered_at 
                 FROM registrations
                 ORDER BY registered_at ASC';
