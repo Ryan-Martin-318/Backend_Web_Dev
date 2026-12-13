@@ -23,6 +23,30 @@
         return date_format($time, 'Y-m-d H:i:s');
     }
 
+//Login Functions ============================================================
+    function getUser(PDO $db, string $username){
+        $pass = false;
+        $sql = 'SELECT username, password_hash
+                FROM admins
+                WHERE username = :username';
+        $statement = $db->prepare($sql);
+        $statement->execute([':username' => $username]);
+        return $statement->fetch();
+    }
+        function checkPassword(PDO $db, string $username, string $password): bool {
+        $pass = false;
+        $sql = 'SELECT password_hash
+                FROM admins
+                WHERE username = :username';
+        $statement = $db->prepare($sql);
+        $statement->execute([':username' => $username]);
+        $passwordHash = $statement->fetch();
+        if (password_verify($password, $passwordHash)){
+            $pass = true;
+        }
+        return $pass;
+    }
+
 //Event Functions =============================================================
     function getEventName(PDO $db, int $id): string {
         $event = getEvent($db, $id);
