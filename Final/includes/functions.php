@@ -60,7 +60,12 @@
         $statement->execute([
             ':id' => $id
         ]);
-        return $statement->fetch();
+        $x =$statement->fetch();
+        if($x !== false){
+            return $x;
+        } else {
+            return [];
+        }
     }
     function getAllEvents(PDO $db): array {
         $sql = 'SELECT id, title, event_date, location, description
@@ -71,26 +76,26 @@
         return $statement->fetchAll();
     }
     function addEvent(PDO $db, string $title, DateTime $event_date, string $location, string $description) {
-        $sql = 'INSERT INTO events (id, title, event_date, location, description) 
-                VALUES (:eventID, :name, :email, :date)';
+        $sql = 'INSERT INTO events (title, event_date, location, description)
+                VALUES (:title, :event_date, :location, :description)';
         $statement = $db->prepare($sql);
         $statement->execute([
             ':title' => $title,
-            ':event_date' => $event_date,
+            ':event_date' => formatTime($event_date),
             ':location' => $location,
             ':description' => $description
         ]);
     }
     function updateEvent(PDO $db, int $id, string $title, DateTime $event_date, string $location, string $description) {
         $sql = 'UPDATE events
-                SET title = :title, event_date = :date, location = :location, description = :description
+                SET title = :title, event_date = :event_date, location = :location, description = :description
                 WHERE id = :id';
         $statement = $db->prepare($sql);
         $statement->execute([
             ':id'=> $id,
             ':title'=> $title,
-            ':event_date'=> $event_date,
-            'location'=> $location,
+            ':event_date'=> formatTime($event_date),
+            ':location'=> $location,
             ':description'=> $description
         ]);
     }

@@ -13,6 +13,7 @@
             exit;
         }
     }
+    $registrations = getAllRegistrations($db)
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -25,6 +26,8 @@
 <body>
     <?php getNavbar('Administration') ?>
     <div style="margin: 5%;">
+        <!--==================== Event Table ====================-->
+        <h2>Events</h2>
         <table class="table table-striped mb-0">
             <thead>
                 <tr>
@@ -50,6 +53,28 @@
                 <?php } ?>
             </tbody>
         </table>
+        <!--==================== Registration Table ====================-->
+        <h2 style="margin-top: 5%;">Registrations</h2>
+        <div class="border rounded-3 overflow-auto">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <th scope="col">Event</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Registration Date</th>
+                </thead>
+                <tbody>
+                    <?php foreach($registrations as $registration) { ?>
+                        <tr>
+                            <td><?php printSafe(getEventName($db, $registration['event_id'])) ?></td>
+                            <td><?php printSafe($registration['name']) ?></td>
+                            <td><?php printSafe($registration['email']) ?></td>
+                            <td><?php printSafe($registration['registered_at']) ?></td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
     </div>
     <?php bootstrapScripts() ?>
 </body>
