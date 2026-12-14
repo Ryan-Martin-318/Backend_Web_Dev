@@ -2,7 +2,8 @@
     include __DIR__ . '/includes/includes.php';
     $events = getAllEvents($db);
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $eventID = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+        $eventID = filter_input(INPUT_POST, 'event', FILTER_VALIDATE_INT);
+        $selectedEvent = getEvent($db, $eventID);
         $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_SPECIAL_CHARS);
         $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_SPECIAL_CHARS);
         $errors = [];
@@ -19,8 +20,6 @@
 
         if(empty($errors)) {
             addRegistration($db, $eventID, $name, $email, getTime(true));
-            header('Location: index.php');
-            exit;
         }
     }
 ?>
@@ -64,6 +63,15 @@
                 <button type="submit" style="margin-top: 5%;" class="btn btn-primary mb-3">Register Event</button>
             </div>
         </form>
+        <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($errors) && isset($selectedEvent['title'])) { ?>
+            <div class="card text-bg-success mb-3" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title">Thank you for registering for an Event</h5>
+                    <h6 class="card-subtitle mb-2 text-body-secondary"><?php printSafe($selectedEvent['title']) ?></h6>
+                    <p class="card-text">Name: <?php printSafe($name) ?><br>Email: <?php printSafe($email) ?></p>
+                </div>
+            </div>
+        <?php } ?>
     </div>
     <?php bootstrapScripts() ?>
 </body>

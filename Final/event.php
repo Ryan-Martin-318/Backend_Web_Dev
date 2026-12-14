@@ -60,11 +60,10 @@
         if (empty($errors)) {
             if ($id > 0) {
                 updateEvent($db, $id, $title, $event_date, $location, $description);
-                header('Location: index.php');
             } else {
                 addEvent($db, $title, $event_date, $location, $description);
-                header('Location: admin.php');
             }
+            header('Location: admin.php');
             exit;
         }
     }
