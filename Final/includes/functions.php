@@ -41,7 +41,7 @@
         $statement = $db->prepare($sql);
         $statement->execute([':username' => $username]);
         $passwordHash = $statement->fetch();
-        if (password_verify($password, $passwordHash)){
+        if (password_verify($password, $passwordHash['password_hash'])){
             $pass = true;
         }
         return $pass;

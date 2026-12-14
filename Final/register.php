@@ -2,9 +2,9 @@
     include __DIR__ . '/includes/includes.php';
     $events = getAllEvents($db);
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $eventID = trim($_POST['event']);
-        $name = trim($_POST['name']);
-        $email = trim($_POST['email']);
+        $eventID = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+        $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_SPECIAL_CHARS);
+        $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_SPECIAL_CHARS);
         $errors = [];
         $regularExpression = '/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/';
 
